@@ -1,0 +1,685 @@
+/* ─── Reset & Base ──────────────────────────────────────────── */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #1a1a2e;
+    color: #e0e0e0;
+    min-height: 100vh;
+}
+
+/* ─── Setup Screen ──────────────────────────────────────────── */
+
+#setup-screen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: radial-gradient(ellipse at center, #1a1a2e, #0d0d1a);
+}
+
+.setup-container {
+    background: #16213e;
+    border: 1px solid #0f3460;
+    border-radius: 16px;
+    padding: 48px;
+    width: 400px;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.setup-container h1 {
+    font-size: 28px;
+    color: #e0c068;
+    margin-bottom: 8px;
+    line-height: 1.3;
+}
+
+.subtitle {
+    color: #8899aa;
+    margin-bottom: 32px;
+    font-size: 14px;
+}
+
+.form-group {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    font-size: 14px;
+    color: #aabbcc;
+}
+
+.form-group input,
+.form-group select {
+    width: 160px;
+    padding: 8px 12px;
+    border: 1px solid #0f3460;
+    border-radius: 6px;
+    background: #0d1b2a;
+    color: #e0e0e0;
+    font-size: 14px;
+}
+
+.form-group select {
+    cursor: pointer;
+}
+
+.btn-start {
+    display: inline-block;
+    margin-top: 24px;
+    padding: 12px 36px;
+    background: linear-gradient(135deg, #2e7d32, #1b5e20);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.btn-start:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(46, 125, 50, 0.4);
+}
+
+/* ─── Header ────────────────────────────────────────────────── */
+
+#header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 24px;
+    background: #16213e;
+    border-bottom: 1px solid #0f3460;
+}
+
+#hand-info {
+    font-weight: 600;
+    color: #e0c068;
+}
+
+#street-info {
+    font-size: 14px;
+    color: #8899aa;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+#stack-display {
+    font-weight: 600;
+    color: #4caf50;
+}
+
+#stats-btn {
+    padding: 6px 16px;
+    background: #0f3460;
+    color: #aabbcc;
+    border: 1px solid #1a4a80;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+#stats-btn:hover {
+    background: #1a4a80;
+}
+
+/* ─── Table ─────────────────────────────────────────────────── */
+
+#table-wrapper {
+    display: flex;
+    justify-content: center;
+    padding: 24px 16px 8px;
+}
+
+#table-area {
+    position: relative;
+    width: 780px;
+    height: 420px;
+}
+
+#table-felt {
+    position: absolute;
+    inset: 40px;
+    background: radial-gradient(ellipse, #1f7a1f, #145214);
+    border: 10px solid #5c3317;
+    border-radius: 180px / 100px;
+    box-shadow:
+        inset 0 0 40px rgba(0, 0, 0, 0.3),
+        0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* ─── Player Seats ──────────────────────────────────────────── */
+
+.player-seat {
+    position: absolute;
+    width: 120px;
+    text-align: center;
+    transform: translate(-50%, -50%);
+}
+
+.seat-box {
+    background: #16213e;
+    border: 2px solid #0f3460;
+    border-radius: 10px;
+    padding: 8px 6px;
+    font-size: 12px;
+    position: relative;
+}
+
+.seat-box.is-human {
+    border-color: #e0c068;
+    background: #1a2744;
+}
+
+.seat-box.is-folded {
+    opacity: 0.45;
+}
+
+.seat-box.is-active-turn {
+    border-color: #4caf50;
+    box-shadow: 0 0 12px rgba(76, 175, 80, 0.5);
+}
+
+.seat-name {
+    font-weight: 600;
+    color: #ccc;
+    margin-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.seat-name .pos-label {
+    color: #e0c068;
+    font-weight: 400;
+    font-size: 10px;
+    margin-left: 3px;
+}
+
+.seat-stack {
+    color: #4caf50;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.seat-status {
+    color: #ff9800;
+    font-size: 11px;
+    margin-top: 2px;
+}
+
+.seat-cards {
+    display: flex;
+    justify-content: center;
+    gap: 3px;
+    margin-top: 4px;
+}
+
+.seat-bet {
+    position: absolute;
+    font-size: 11px;
+    font-weight: 600;
+    color: #ffeb3b;
+    white-space: nowrap;
+}
+
+/* ─── Cards ─────────────────────────────────────────────────── */
+
+.card {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 56px;
+    background: white;
+    border: 1px solid #999;
+    border-radius: 5px;
+    font-weight: 700;
+    box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.25);
+    line-height: 1.1;
+}
+
+.card.red {
+    color: #cc0000;
+}
+
+.card.black {
+    color: #111;
+}
+
+.card .card-rank {
+    font-size: 14px;
+}
+
+.card .card-suit {
+    font-size: 14px;
+}
+
+.card-back {
+    display: inline-block;
+    width: 40px;
+    height: 56px;
+    background: linear-gradient(135deg, #1a237e, #283593);
+    border: 1px solid #111;
+    border-radius: 5px;
+    box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+.card-empty {
+    display: inline-block;
+    width: 40px;
+    height: 56px;
+    border: 2px dashed rgba(255, 255, 255, 0.15);
+    border-radius: 5px;
+}
+
+/* Bigger cards for community and your hand */
+.big-card .card,
+.big-card .card-back,
+.big-card .card-empty {
+    width: 52px;
+    height: 72px;
+}
+
+.big-card .card .card-rank {
+    font-size: 18px;
+}
+
+.big-card .card .card-suit {
+    font-size: 16px;
+}
+
+/* Small cards for player seats */
+.small-card .card,
+.small-card .card-back {
+    width: 28px;
+    height: 38px;
+}
+
+.small-card .card .card-rank {
+    font-size: 11px;
+}
+
+.small-card .card .card-suit {
+    font-size: 10px;
+}
+
+/* ─── Community Cards & Pot ─────────────────────────────────── */
+
+#community {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+#board-cards {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    margin-bottom: 8px;
+}
+
+#pot-display {
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffeb3b;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* ─── Your Hand (below table) ───────────────────────────────── */
+
+#your-hand {
+    text-align: center;
+    padding: 8px 0;
+}
+
+#your-cards {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+#equity-display {
+    margin-top: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #4caf50;
+}
+
+/* ─── Action Panel ──────────────────────────────────────────── */
+
+#action-panel {
+    background: #16213e;
+    border-top: 1px solid #0f3460;
+    padding: 16px 24px;
+    text-align: center;
+}
+
+#action-info {
+    font-size: 14px;
+    color: #8899aa;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+}
+
+#action-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.action-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.1s, opacity 0.1s;
+}
+
+.action-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+.action-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.btn-fold {
+    background: #c62828;
+    color: white;
+}
+
+.btn-check,
+.btn-call {
+    background: #2e7d32;
+    color: white;
+}
+
+.btn-raise {
+    background: #f57f17;
+    color: white;
+}
+
+.btn-allin {
+    background: #6a1b9a;
+    color: white;
+}
+
+#raise-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+#raise-slider {
+    width: 120px;
+    accent-color: #f57f17;
+}
+
+#raise-amount {
+    width: 80px;
+    padding: 8px;
+    border: 1px solid #0f3460;
+    border-radius: 6px;
+    background: #0d1b2a;
+    color: #e0e0e0;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* ─── Action Log ────────────────────────────────────────────── */
+
+#action-log {
+    max-height: 100px;
+    overflow-y: auto;
+    padding: 8px 24px;
+    font-size: 13px;
+    color: #8899aa;
+}
+
+.log-entry {
+    padding: 2px 0;
+}
+
+.log-entry .log-player {
+    font-weight: 600;
+    color: #ccc;
+}
+
+/* ─── Review Panel ──────────────────────────────────────────── */
+
+#review-panel {
+    background: #16213e;
+    border-top: 1px solid #0f3460;
+    padding: 24px;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.review-header {
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.review-header h2 {
+    color: #e0c068;
+    font-size: 20px;
+}
+
+.review-result {
+    font-size: 18px;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.review-result.won {
+    color: #4caf50;
+}
+
+.review-result.lost {
+    color: #ef5350;
+}
+
+.review-result.even {
+    color: #8899aa;
+}
+
+.decision-card {
+    background: #0d1b2a;
+    border: 1px solid #0f3460;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 12px;
+}
+
+.decision-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.decision-street {
+    font-weight: 600;
+    text-transform: capitalize;
+    color: #ccc;
+}
+
+.decision-quality {
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.quality-correct {
+    background: #1b5e20;
+    color: #4caf50;
+}
+
+.quality-mistake {
+    background: #b71c1c;
+    color: #ef5350;
+}
+
+.quality-marginal {
+    background: #4a3800;
+    color: #ff9800;
+}
+
+.decision-details {
+    font-size: 13px;
+    color: #8899aa;
+    line-height: 1.8;
+}
+
+.decision-details span {
+    color: #ccc;
+}
+
+.review-lessons {
+    background: #0d1b2a;
+    border: 1px solid #0f3460;
+    border-radius: 8px;
+    padding: 16px;
+    margin-top: 16px;
+}
+
+.review-lessons h3 {
+    color: #e0c068;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.review-lessons li {
+    font-size: 13px;
+    color: #aabbcc;
+    margin-bottom: 6px;
+    list-style: none;
+    padding-left: 16px;
+    position: relative;
+}
+
+.review-lessons li::before {
+    content: "\2022";
+    position: absolute;
+    left: 0;
+    color: #e0c068;
+}
+
+/* ─── Showdown Results ──────────────────────────────────────── */
+
+.showdown-results {
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.showdown-winner {
+    font-size: 15px;
+    padding: 4px 0;
+}
+
+.showdown-winner .winner-name {
+    font-weight: 600;
+    color: #e0c068;
+}
+
+/* ─── Game Over ─────────────────────────────────────────────── */
+
+#game-over {
+    text-align: center;
+    padding: 48px 24px;
+}
+
+#game-over-content h2 {
+    color: #e0c068;
+    margin-bottom: 16px;
+}
+
+#game-over-content p {
+    color: #8899aa;
+    margin-bottom: 8px;
+}
+
+/* ─── Stats Modal ───────────────────────────────────────────── */
+
+#stats-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+#stats-content {
+    background: #16213e;
+    border: 1px solid #0f3460;
+    border-radius: 12px;
+    padding: 32px;
+    width: 360px;
+    text-align: center;
+}
+
+#stats-content h2 {
+    color: #e0c068;
+    margin-bottom: 16px;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    font-size: 14px;
+    border-bottom: 1px solid #0f3460;
+}
+
+.stat-row:last-child {
+    border-bottom: none;
+}
+
+.stat-label {
+    color: #8899aa;
+}
+
+.stat-value {
+    font-weight: 600;
+    color: #ccc;
+}
+
+.stat-value.positive {
+    color: #4caf50;
+}
+
+.stat-value.negative {
+    color: #ef5350;
+}

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Texas Hold'em Poker Trainer</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <!-- ─── Setup Screen ─────────────────────────────────────── -->
+    <div id="setup-screen">
+        <div class="setup-container">
+            <h1>Texas Hold'em<br>Poker Trainer</h1>
+            <p class="subtitle">Practice your poker skills and build equity intuition</p>
+
+            <form id="setup-form">
+                <div class="form-group">
+                    <label for="num-players">Players</label>
+                    <input type="number" id="num-players" value="6" min="2" max="9">
+                </div>
+                <div class="form-group">
+                    <label for="stack">Starting Stack</label>
+                    <input type="number" id="stack" value="1000" min="100" step="100">
+                </div>
+                <div class="form-group">
+                    <label for="big-blind">Big Blind</label>
+                    <input type="number" id="big-blind" value="10" min="2" step="2">
+                </div>
+                <div class="form-group">
+                    <label for="mode">Mode</label>
+                    <select id="mode">
+                        <option value="training">Training (shows equity)</option>
+                        <option value="exam">Exam (hides equity)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-start">Deal Me In</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ─── Game Screen ──────────────────────────────────────── -->
+    <div id="game-screen" style="display:none">
+
+        <!-- Header bar -->
+        <div id="header">
+            <span id="hand-info">Hand #1</span>
+            <span id="street-info">Pre-flop</span>
+            <div id="header-right">
+                <span id="stack-display">Stack: $1000</span>
+                <button id="stats-btn" onclick="showStats()">Stats</button>
+            </div>
+        </div>
+
+        <!-- Poker table -->
+        <div id="table-wrapper">
+            <div id="table-area">
+                <div id="table-felt">
+                    <!-- Player seats (positioned by JS) -->
+                    <div id="player-seats"></div>
+
+                    <!-- Community cards + pot in center -->
+                    <div id="community">
+                        <div id="board-cards"></div>
+                        <div id="pot-display">Pot: $0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Your hole cards (prominent below table) -->
+        <div id="your-hand">
+            <div id="your-cards"></div>
+            <div id="equity-display"></div>
+        </div>
+
+        <!-- Action panel -->
+        <div id="action-panel" style="display:none">
+            <div id="action-info">
+                <span id="pot-info"></span>
+                <span id="call-info"></span>
+            </div>
+            <div id="action-buttons">
+                <button id="btn-fold" class="action-btn btn-fold" onclick="doAction('fold')">Fold</button>
+                <button id="btn-check" class="action-btn btn-check" onclick="doAction('check')">Check</button>
+                <button id="btn-call" class="action-btn btn-call" onclick="doAction('call')">Call</button>
+                <div id="raise-controls">
+                    <input type="range" id="raise-slider">
+                    <input type="number" id="raise-amount">
+                    <button id="btn-bet" class="action-btn btn-raise" onclick="doRaise()">Raise</button>
+                </div>
+                <button id="btn-allin" class="action-btn btn-allin" onclick="doAction('all_in')">All-In</button>
+            </div>
+        </div>
+
+        <!-- Action log -->
+        <div id="action-log">
+            <div id="log-entries"></div>
+        </div>
+
+        <!-- Coach review panel -->
+        <div id="review-panel" style="display:none">
+            <div id="review-content"></div>
+            <button id="next-hand-btn" class="btn-start" onclick="startNewHand()">Next Hand</button>
+        </div>
+
+        <!-- Game over -->
+        <div id="game-over" style="display:none">
+            <div id="game-over-content"></div>
+            <button class="btn-start" onclick="location.reload()">New Session</button>
+        </div>
+    </div>
+
+    <!-- Stats modal -->
+    <div id="stats-modal" style="display:none" onclick="hideStats(event)">
+        <div id="stats-content" onclick="event.stopPropagation()">
+            <h2>Session Stats</h2>
+            <div id="stats-body"></div>
+            <button class="btn-start" onclick="hideStats()">Close</button>
+        </div>
+    </div>
+
+    <script src="/static/game.js"></script>
+</body>
+</html>
